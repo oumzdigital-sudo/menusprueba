@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daiwa Luxury Asian Buffet — Menú Interactivo</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Experimenta el menú interactivo de lujo de Daiwa Asian Buffet en Las Palmas. Reserva tu mesa o haz tu pedido para recoger.">
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* DESIGN SYSTEM & LUXURY STYLING */
+    :root {
+      --gold-500: #c9963f;
+      --gold-400: #dfb260;
+      --gold-600: #a7772b;
+      --zinc-950: #09090b;
+      --zinc-900: #18181b;
+      --zinc-800: #27272a;
+      --zinc-700: #3f3f46;
+      --zinc-500: #71717a;
+      --zinc-400: #a1a1aa;
+      --white: #ffffff;
+      --font-outfit: 'Outfit', sans-serif;
+      --font-inter: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--zinc-950);
+      color: var(--white);
+      font-family: var(--font-inter);
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Spotlights & Luxury Background Gradients */
+    .bg-spotlights {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 25% 15%, rgba(201, 150, 63, 0.08) 0%, rgba(0, 0, 0, 0) 50%),
+        radial-gradient(circle at 80% 80%, rgba(239, 68, 68, 0.05) 0%, rgba(0, 0, 0, 0) 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--zinc-950);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--zinc-800);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold-500);
+    }
+
+    /* Typography Utilities */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-outfit);
+    }
+
+    .luxury-text-gradient {
+      background: linear-gradient(135deg, #ffffff 30%, #dfb260 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 0 1.5rem; }
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(9, 9, 9, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: all 0.3s ease;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      line-height: 1.2;
+    }
+
+    .logo-subtitle {
+      color: var(--gold-500);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Language Switcher */
+    .lang-selector {
+      display: flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--zinc-400);
+      font-family: var(--font-inter);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold-500);
+      color: var(--zinc-950);
+    }
+
+    /* Cart Button */
+    .cart-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(201, 150, 63, 0.3);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .cart-btn:hover {
+      background: rgba(201, 150, 63, 0.1);
+      border-color: var(--gold-500);
+      transform: translateY(-2px);
+    }
+
+    .cart-badge {
+      background: var(--gold-500);
+      color: var(--zinc-950);
+      font-size: 0.7rem;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(201, 150, 63, 0.5);
+    }
+
+    /* RESERVATION BANNER SECTION (Sección de Reservas) */
+    .booking-section {
+      padding: 1.5rem 0 0.5rem 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .booking-card {
+      background: linear-gradient(135deg, rgba(201, 150, 63, 0.15) 0%, rgba(9, 9, 11, 0.95) 100%);
+      border: 2px solid var(--gold-500);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(201, 150, 63, 0.2);
+      width: 100%;
+      max-width: 500px;
+      padding: 1.25rem 1.5rem;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.85rem;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .booking-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(201, 150, 63, 0.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .booking-card:hover {
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 35px rgba(201, 150, 63, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .booking-info {
+      z-index: 2;
+    }
+
+    .booking-tag {
+      color: var(--gold-400);
+      font-size: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+      text-shadow: 0 0 8px rgba(201, 150, 63, 0.4);
+    }
+
+    .booking-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+
+    .booking-desc {
+      font-size: 0.75rem;
+      color: var(--zinc-400);
+      margin-top: 2px;
+      max-width: 320px;
+    }
+
+    .booking-btn-wrap {
+      width: 100%;
+      z-index: 2;
+    }
+
+    .booking-action-btn {
+      width: 100%;
+      background: var(--gold-500);
+      border: 1px solid var(--gold-600);
+      color: var(--zinc-950);
+      font-family: var(--font-inter);
+      font-weight: 900;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 20px rgba(201, 150, 63, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .booking-action-btn:hover {
+      background: var(--white);
+      color: var(--zinc-950);
+      border-color: var(--white);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.25);
+      transform: scale(1.02);
+    }
+
+    /* DELIVERIES SECTION (Pedidos Online) */
+    .deliveries-section {
+      padding: 0.5rem 0 1rem 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .deliveries-card {
+      background: var(--zinc-900);
+      border: 2px solid rgba(201, 150, 63, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(201, 150, 63, 0.12);
+      width: 100%;
+      max-width: 500px;
+      padding: 0.85rem 1.25rem;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    @media (min-width: 640px) {
+      .deliveries-card {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    .deliveries-info {
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .deliveries-info {
+        text-align: left;
+      }
+    }
+
+    .deliveries-tag {
+      color: var(--gold-500);
+      font-size: 0.55rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .deliveries-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .deliveries-desc {
+      font-size: 0.7rem;
+      color: var(--zinc-500);
+      margin-top: 2px;
+    }
+
+    .delivery-logos {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 0.75rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .delivery-logos {
+        border-top: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 0;
+        padding-left: 1.25rem;
+        width: auto;
+      }
+    }
+
+    .delivery-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .delivery-link:hover {
+      transform: scale(1.1);
+    }
+
+    .logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .delivery-link:hover .logo-wrap {
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.35);
+    }
+
+    .delivery-link.glovo .logo-wrap {
+      background: #ffc244;
+    }
+    .delivery-link.glovo:hover .logo-wrap {
+      box-shadow: 0 0 15px rgba(255, 194, 68, 0.5);
+    }
+
+    .logo-wrap img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .logo-wrap img.just-eat {
+      width: 28px;
+      height: 28px;
+    }
+
+    .delivery-name {
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: var(--zinc-400);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color 0.2s ease;
+    }
+
+    .delivery-link.glovo:hover .delivery-name { color: #ffc244; }
+    .delivery-link.justeat:hover .delivery-name { color: #ff8000; }
+    .delivery-link.ubereats:hover .delivery-name { color: #10b981; }
+
+    /* CATEGORY NAV - GRID LAYOUT BASED ON SCREENSHOT */
+    .category-nav-wrapper {
+      position: relative;
+      background: rgba(9, 9, 9, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 40;
+      padding: 0.75rem 0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    @media (min-width: 768px) {
+      .category-nav-wrapper {
+        position: sticky;
+        top: 80px;
+      }
+    }
+
+    .category-scroll {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 columns on mobile exactly like screenshot! */
+      gap: 0.35rem;
+      padding: 0.25rem 0.25rem;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .category-scroll {
+        gap: 0.5rem;
+      }
+    }
+    @media (min-width: 768px) {
+      .category-scroll {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .category-scroll {
+        grid-template-columns: repeat(9, 1fr);
+      }
+    }
+
+    .category-btn {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      padding: 8px 2px;
+      border-radius: 12px;
+      font-family: var(--font-outfit);
+      font-size: 0.52rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.4rem;
+      aspect-ratio: 1 / 1; /* Makes them perfect squares! */
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      min-width: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    @media (min-width: 640px) {
+      .category-btn {
+        padding: 12px 4px;
+        font-size: 0.65rem;
+      }
+    }
+
+    .category-btn span:first-child {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    @media (min-width: 640px) {
+      .category-btn span:first-child {
+        font-size: 1.5rem;
+      }
+    }
+
+    .category-btn span:last-child {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-height: 1.1;
+      height: 1.3rem;
+    }
+    @media (min-width: 640px) {
+      .category-btn span:last-child {
+        height: 1.5rem;
+      }
+    }
+
+    .category-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .category-btn.active {
+      background: var(--gold-500);
+      color: var(--zinc-950);
+      border-color: var(--gold-500);
+      box-shadow: 0 0 15px rgba(201, 150, 63, 0.45);
+      transform: scale(1.03);
+    }
+
+    /* MAIN MENU SECTION */
+    main {
+      padding: 2rem 0 6rem 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .category-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .explore-tag {
+      color: rgba(201, 150, 63, 0.85);
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .category-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    @media (min-width: 768px) {
+      .category-title { font-size: 2.5rem; }
+    }
+
+    .category-description {
+      font-size: 0.75rem;
+      color: var(--zinc-500);
+      font-style: italic;
+      margin-top: 0.4rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* DISH GRID */
+    .dish-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .dish-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    /* DISH ITEM */
+    .dish-card {
+      background: linear-gradient(135deg, rgba(24, 24, 27, 0.7) 0%, rgba(9, 9, 11, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 24px;
+      padding: 1rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .dish-card:hover {
+      border-color: rgba(201, 150, 63, 0.35);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(201, 150, 63, 0.05);
+      transform: translateY(-4px);
+    }
+
+    .dish-img-wrap {
+      width: 90px;
+      height: 90px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .dish-img-wrap {
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .dish-card:hover .dish-img {
+      transform: scale(1.1);
+    }
+
+    .dish-content {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .dish-tags {
+      display: flex;
+      gap: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .dish-tag {
+      background: rgba(201, 150, 63, 0.15);
+      color: var(--gold-400);
+      font-size: 0.55rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dish-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--white);
+    }
+    @media (min-width: 640px) {
+      .dish-name { font-size: 1.1rem; }
+    }
+
+    .dish-desc {
+      font-size: 0.75rem;
+      color: var(--zinc-500);
+      margin-top: 0.2rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 2.25rem;
+    }
+
+    .dish-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .dish-price {
+      font-family: var(--font-outfit);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--gold-400);
+    }
+
+    .dish-add-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border-radius: 9999px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dish-add-btn:hover {
+      background: var(--gold-500);
+      border-color: var(--gold-500);
+      color: var(--zinc-950);
+      transform: scale(1.1);
+    }
+
+    /* BOTTOM FOOTER SECTIONS */
+    .footer-blocks {
+      background: var(--zinc-950);
+      padding: 4rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1.8fr 1fr;
+      }
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .footer-title {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .footer-col.about p {
+      color: var(--zinc-500);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .social-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-500);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--gold-500);
+      color: var(--zinc-950);
+      transform: scale(1.1);
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      color: var(--zinc-500);
+      font-size: 0.85rem;
+    }
+
+    .contact-icon {
+      color: var(--gold-500);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--zinc-500);
+      font-size: 0.85rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .reserve-btn {
+      background: none;
+      border: 1px solid var(--gold-500);
+      color: var(--gold-500);
+      font-weight: 800;
+      font-family: var(--font-inter);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(201, 150, 63, 0.2);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .reserve-btn:hover {
+      background: var(--gold-500);
+      color: var(--zinc-950);
+      box-shadow: 0 0 25px rgba(201, 150, 63, 0.4);
+      transform: scale(1.02);
+    }
+
+    footer.copyright {
+      background: #000000;
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--zinc-700);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* PERSISTENT FLOATING LOYALTY CLUB BUTTON */
+    .loyalty-floating {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(9, 9, 11, 0.95);
+      border: 1px solid rgba(201, 150, 63, 0.3);
+      border-left: 3px solid var(--gold-500);
+      color: var(--gold-500);
+      padding: 12px 20px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-inter);
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      z-index: 30;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .loyalty-floating:hover {
+      transform: scale(1.05) translateY(-2px);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .loyalty-pulse {
+      position: relative;
+      display: flex;
+      width: 8px;
+      height: 8px;
+    }
+
+    .loyalty-pulse-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--gold-400);
+      opacity: 0.75;
+      animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .loyalty-pulse-core {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gold-500);
+    }
+
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+
+    /* MODALS SYSTEM */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: #0d0d0f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      padding: 2.5rem 2rem;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content.wide-modal {
+      max-width: 950px;
+      width: 95%;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: none;
+      color: var(--zinc-400);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Modal Form Inputs */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--zinc-400);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-family: var(--font-inter);
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--gold-500);
+      background: rgba(201, 150, 63, 0.03);
+      box-shadow: 0 0 10px rgba(201, 150, 63, 0.15);
+    }
+
+    /* DUAL COLUMN MODAL LAYOUT */
+    .modal-dual-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .modal-col-left {
+      flex: 1.1;
+      min-width: 0;
+    }
+
+    .modal-col-right {
+      flex: 0.9;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .modal-dual-layout {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      .modal-col-left {
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        padding-right: 2rem;
+      }
+      .modal-col-right {
+        padding-left: 0.5rem;
+      }
+    }
+
+    .pickup-loc-btn, .booking-loc-card {
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.2s ease;
+    }
+
+    .pickup-loc-btn.active, .booking-loc-card.active {
+      border-color: var(--gold-500) !important;
+      background: rgba(201, 150, 63, 0.05) !important;
+    }
+
+    /* CART DRAWER / MODAL STYLES */
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 380px;
+      overflow-y: auto;
+      margin-bottom: 1.5rem;
+      padding-right: 0.25rem;
+    }
+
+    .cart-item-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 14px;
+      border-radius: 14px;
+    }
+
+    .cart-item-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--white);
+    }
+
+    .cart-item-price {
+      font-size: 0.75rem;
+      color: var(--gold-400);
+      font-weight: 700;
+    }
+
+    .cart-item-delete {
+      background: none;
+      border: none;
+      color: var(--zinc-500);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-delete:hover {
+      color: #ef4444;
+    }
+
+    .cart-empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--zinc-500);
+    }
+
+    .cart-empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--zinc-700);
+    }
+
+    /* PRODUCT DETAIL MODAL */
+    .detail-img-wrap {
+      width: 100%;
+      height: 200px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .detail-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-tags {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-desc {
+      font-size: 0.85rem;
+      color: var(--zinc-400);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .detail-specs {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .specs-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--gold-400);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .spec-box {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 8px 4px;
+      border-radius: 8px;
+    }
+
+    .spec-val {
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .spec-lbl {
+      font-size: 0.55rem;
+      color: var(--zinc-500);
+      text-transform: uppercase;
+    }
+
+    .detail-allergens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .allergen-badge {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .detail-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 1rem;
+    }
+
+    .detail-price-lbl {
+      font-size: 0.65rem;
+      color: var(--zinc-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .detail-price {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold-400);
+      font-family: var(--font-outfit);
+    }
+
+    .detail-add-btn {
+      background: var(--gold-500);
+      border: none;
+      color: var(--zinc-950);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: var(--font-inter);
+      font-weight: 900;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .detail-add-btn:hover {
+      background: var(--gold-400);
+      box-shadow: 0 4px 12px rgba(201, 150, 63, 0.3);
+    }
+
+    /* 3D Floating Sushi Decoration */
+    .sushi-float-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sushi-float-item {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.15;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5)) blur(0.5px);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Different floating speeds and paths */
+    .sushi-float-item.slow-rotate-1 {
+      animation: float-and-spin-1 25s ease-in-out infinite alternate;
+    }
+
+    .sushi-float-item.slow-rotate-2 {
+      animation: float-and-spin-2 30s ease-in-out infinite alternate;
+    }
+
+    .sushi-float-item.slow-rotate-3 {
+      animation: float-and-spin-3 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes float-and-spin-1 {
+      0% {
+        transform: translateY(0) rotateX(10deg) rotateY(15deg) rotateZ(0deg) scale(1);
+      }
+      50% {
+        transform: translateY(-40px) rotateX(25deg) rotateY(30deg) rotateZ(180deg) scale(1.05);
+        opacity: 0.22;
+        filter: drop-shadow(0 15px 25px rgba(201, 150, 63, 0.2)) blur(0px);
+      }
+      100% {
+        transform: translateY(-80px) rotateX(15deg) rotateY(10deg) rotateZ(360deg) scale(0.95);
+      }
+    }
+
+    @keyframes float-and-spin-2 {
+      0% {
+        transform: translateY(0) rotateX(-15deg) rotateY(10deg) rotateZ(0deg) scale(0.9);
+      }
+      50% {
+        transform: translateY(-50px) rotateX(-30deg) rotateY(25deg) rotateZ(-120deg) scale(0.95);
+        opacity: 0.18;
+        filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.4)) blur(1px);
+      }
+      100% {
+        transform: translateY(-30px) rotateX(-10deg) rotateY(15deg) rotateZ(-240deg) scale(0.85);
+      }
+    }
+
+    @keyframes float-and-spin-3 {
+      0% {
+        transform: translateY(0) rotateX(12deg) rotateY(-12deg) rotateZ(0deg) scale(1.1);
+        filter: drop-shadow(0 8px 12px rgba(0,0,0,0.4)) blur(0.5px);
+      }
+      50% {
+        transform: translateY(-30px) rotateX(20deg) rotateY(-20deg) rotateZ(150deg) scale(1.15);
+        opacity: 0.25;
+        filter: drop-shadow(0 18px 30px rgba(201, 150, 63, 0.15)) blur(0px);
+      }
+      100% {
+        transform: translateY(-60px) rotateX(10deg) rotateY(-10deg) rotateZ(300deg) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Ambient Lights -->
+  <div class="bg-spotlights"></div>
+
+  <!-- 3D Floating Sushi Decoration -->
+  <div class="sushi-float-bg">
+    <div class="sushi-float-item slow-rotate-1" style="top: 15%; left: 5%; font-size: 3.2rem;">🍣</div>
+    <div class="sushi-float-item slow-rotate-2" style="top: 25%; right: 7%; font-size: 2.8rem;">🍤</div>
+    <div class="sushi-float-item slow-rotate-3" style="top: 45%; left: 8%; font-size: 2.5rem;">🍙</div>
+    <div class="sushi-float-item slow-rotate-1" style="top: 65%; right: 5%; font-size: 3rem;">🍣</div>
+    <div class="sushi-float-item slow-rotate-2" style="top: 80%; left: 6%; font-size: 2.7rem;">🍤</div>
+    <div class="sushi-float-item slow-rotate-3" style="top: 90%; right: 9%; font-size: 2.6rem;">🍘</div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-content">
+      <a href="#" class="logo-container">
+        <span class="logo-title">DAIWA</span>
+        <span class="logo-subtitle">Asian Buffet</span>
+      </a>
+      
+      <div class="header-actions">
+        <!-- Language Switcher -->
+        <div class="lang-selector" id="languageSelector">
+          <button class="lang-btn active" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+        </div>
+
+        <!-- Cart Button -->
+        <button class="cart-btn" id="cartHeaderBtn">
+          <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i>
+          <span id="cartCountBadge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- RESERVATION BANNER SECTION (Sección de Reservas) -->
+  <section class="container booking-section">
+    <div class="booking-card">
+      <div class="booking-info">
+        <span class="booking-tag" id="bookingBannerTag">EXPERIENCIA EXCLUSIVA</span>
+        <h4 class="booking-title" id="bookingBannerTitle">Reserva tu Mesa</h4>
+        <p class="booking-desc" id="bookingBannerDesc">Asegura tu lugar en el buffet libre asiático más lujoso de Las Palmas</p>
+      </div>
+      <div class="booking-btn-wrap">
+        <button class="booking-action-btn" id="bannerReserveBtn">
+          <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+          <span id="bookingBannerBtnText">Reservar ahora</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERIES SECTION (Pedidos Online) -->
+  <section class="container deliveries-section">
+    <div class="deliveries-card">
+      <div class="deliveries-info">
+        <span class="deliveries-tag" id="deliveryTag">Delivery a Domicilio</span>
+        <h4 class="deliveries-title" id="deliveryTitle">Pedir Online Ahora</h4>
+        <p class="deliveries-desc" id="deliveryDesc">Sabor Daiwa directo a tu mesa</p>
+      </div>
+      
+      <div class="delivery-logos">
+        <!-- Glovo -->
+        <a href="https://glovoapp.com" target="_blank" class="delivery-link glovo">
+          <div class="logo-wrap">
+            <img src="https://cdn.simpleicons.org/glovo/00a082" alt="Glovo">
+          </div>
+          <span class="delivery-name">Glovo</span>
+        </a>
+
+        <!-- Just Eat -->
+        <a href="https://www.just-eat.es" target="_blank" class="delivery-link justeat">
+          <div class="logo-wrap">
+            <img src="images/regenerated_image_1779671919450.png" class="just-eat" alt="Just Eat" onerror="this.src='https://cdn.simpleicons.org/justeat/ff8000';">
+          </div>
+          <span class="delivery-name">Just Eat</span>
+        </a>
+
+        <!-- Uber Eats -->
+        <a href="https://ubereats.com" target="_blank" class="delivery-link ubereats">
+          <div class="logo-wrap">
+            <img src="https://cdn.simpleicons.org/ubereats/06C167" alt="Uber Eats">
+          </div>
+          <span class="delivery-name">Uber Eats</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUFFET PRICES & RULES SECTION (Tarifas y Normas del Buffet) -->
+  <section class="container" style="margin-bottom: 2rem; position: relative; z-index: 10;">
+    <div style="background: linear-gradient(135deg, rgba(24, 24, 27, 0.7) 0%, rgba(9, 9, 11, 0.95) 100%); border: 1px solid rgba(201, 150, 63, 0.2); border-radius: 24px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+      
+      <!-- Section Header -->
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <span style="color: var(--gold-500); font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.25em; display: block; margin-bottom: 0.25rem;">BUFFET LIBRE PREMIUM</span>
+        <h3 style="font-size: 1.35rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'Outfit', sans-serif;">TARIFAS Y NORMAS DEL BUFFET</h3>
+      </div>
+
+      <!-- Pricing Cards Grid -->
+      <div style="display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-bottom: 1.5rem;" id="pricingGrid">
+        <!-- Card 1: Standard -->
+        <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.25rem; text-align: center;">
+          <span style="font-size: 0.6rem; font-weight: 800; color: var(--zinc-500); text-transform: uppercase; letter-spacing: 0.1em; display: block;">DE LUNES A JUEVES (ALMUERZO)</span>
+          <div style="font-size: 1.8rem; font-weight: 900; color: var(--gold-400); margin: 0.25rem 0;" class="luxury-text-gradient">18,96€</div>
+          <div style="font-size: 0.75rem; color: var(--zinc-400);">Menú Infantil: <span style="font-weight: 700; color: var(--white);">12,96€</span></div>
+        </div>
+        <!-- Card 2: Luxury -->
+        <div style="background: rgba(201, 150, 63, 0.03); border: 1px solid rgba(201, 150, 63, 0.2); border-radius: 16px; padding: 1.25rem; text-align: center;">
+          <span style="font-size: 0.6rem; font-weight: 800; color: var(--gold-400); text-transform: uppercase; letter-spacing: 0.1em; display: block;">FIN DE SEMANA, CENAS Y FESTIVOS</span>
+          <div style="font-size: 1.8rem; font-weight: 900; color: var(--gold-500); margin: 0.25rem 0;">22,96€</div>
+          <div style="font-size: 0.75rem; color: var(--zinc-400);">Menú Infantil Luxury: <span style="font-weight: 700; color: var(--white);">13,96€</span></div>
+        </div>
+      </div>
+
+      <!-- Rules Block -->
+      <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.25rem; font-size: 0.75rem; color: var(--zinc-400);" id="rulesGrid">
+        <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+          <i data-lucide="info" style="width: 16px; height: 16px; color: var(--gold-500); flex-shrink: 0; margin-top: 1px;"></i>
+          <p><strong>Niños pequeños gratis:</strong> El acceso es totalmente gratuito para niños que midan menos de 100 cm.</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+          <i data-lucide="cup-soda" style="width: 16px; height: 16px; color: var(--gold-500); flex-shrink: 0; margin-top: 1px;"></i>
+          <p><strong>Bebidas no incluidas:</strong> La tarifa del buffet no incluye bebidas. Es obligatorio realizar al menos una consumición de bebida por comensal.</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+          <i data-lucide="leaf" style="width: 16px; height: 16px; color: #10b981; flex-shrink: 0; margin-top: 1px;"></i>
+          <p><strong>Sostenibilidad (Zero Waste):</strong> Pide con moderación. Para promover un consumo responsable, la comida sobrante se penalizará con un recargo de <strong style="color: #f87171;">3,00 € por plato desperdiciado</strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Add CSS media query styles for grid adjustment -->
+  <style>
+    @media (min-width: 640px) {
+      #pricingGrid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+      #rulesGrid {
+        grid-template-columns: 1fr 1fr 1fr !important;
+      }
+    }
+  </style>
+
+  <!-- CATEGORY SCROLL NAV - Responsive Grid exactly like screenshot -->
+  <div class="category-nav-wrapper">
+    <div class="container">
+      <div class="category-scroll" id="categoryNavScroll">
+        <!-- Will be populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN MENU SECTION -->
+  <main class="container">
+    <div class="category-header">
+      <span class="explore-tag" id="exploreTag">Explora</span>
+      <h2 class="category-title" id="mainCategoryTitle">Sopas</h2>
+      <p class="category-description" id="mainCategoryDesc">Cálidas y reconfortantes sopas tradicionales.</p>
+    </div>
+
+    <!-- Dishes Grid -->
+    <div class="dish-grid" id="dishGrid">
+      <!-- Will be populated dynamically by JS -->
+    </div>
+  </main>
+
+  <!-- BLOCKS FOOTER -->
+  <section class="footer-blocks">
+    <div class="container footer-grid">
+      
+      <!-- Column 1: Brand About -->
+      <div class="footer-col about">
+        <h3 class="footer-title luxury-text-gradient">DAIWA LUXURY</h3>
+        <p id="footerAboutText">Concepto asiático innovador en Las Palmas de Gran Canaria. Sabores auténticos japoneses en un buffet premium y lujoso diseñado para los paladares más exigentes.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-btn"><i data-lucide="instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" class="social-btn"><i data-lucide="facebook"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: Double Locations -->
+      <div class="footer-col" style="grid-column: span 1;">
+        <h4 class="footer-title" id="footerLocTitle">NUESTROS RESTAURANTES</h4>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <!-- Local 1 -->
+          <div>
+            <h5 style="font-size: 0.8rem; font-weight: 800; color: var(--gold-400); margin-bottom: 0.35rem; text-transform: uppercase;">DAIWA RAFAEL CABRERA (Centro)</h5>
+            <div class="contact-item" style="margin-bottom: 0.3rem;">
+              <i data-lucide="map-pin" class="contact-icon" style="width: 14px; height: 14px;"></i>
+              <a href="https://maps.app.goo.gl/4QV3KDsGvXiA4MKG8" target="_blank" style="color: var(--zinc-400); text-decoration: none; transition: color 0.2s; font-size: 0.8rem;">
+                Av. Rafael Cabrera, 6, 35002 Las Palmas
+              </a>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="phone" class="contact-icon" style="width: 14px; height: 14px;"></i>
+              <a href="tel:928523525" style="color: var(--zinc-400); text-decoration: none; transition: color 0.2s; font-weight: 700; font-size: 0.8rem;">
+                928 52 35 25
+              </a>
+            </div>
+          </div>
+          
+          <!-- Local 2 -->
+          <div>
+            <h5 style="font-size: 0.8rem; font-weight: 800; color: var(--gold-400); margin-bottom: 0.35rem; text-transform: uppercase;">DAIWA OLOF PALME (Playa)</h5>
+            <div class="contact-item" style="margin-bottom: 0.3rem;">
+              <i data-lucide="map-pin" class="contact-icon" style="width: 14px; height: 14px;"></i>
+              <a href="https://maps.app.goo.gl/zE1fG8EVms2quaJw7" target="_blank" style="color: var(--zinc-400); text-decoration: none; transition: color 0.2s; font-size: 0.8rem;">
+                Calle Olof Palme, 22, 35010 Las Palmas
+              </a>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="phone" class="contact-icon" style="width: 14px; height: 14px;"></i>
+              <a href="tel:928339836" style="color: var(--zinc-400); text-decoration: none; transition: color 0.2s; font-weight: 700; font-size: 0.8rem;">
+                928 33 98 36
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Hours & Booking -->
+      <div class="footer-col">
+        <h4 class="footer-title" id="footerHoursTitle">Horarios</h4>
+        <div class="hours-list" style="margin-bottom: 0.5rem;">
+          <div class="hours-row">
+            <span id="footerHoursWeek">Lunes a Domingo:</span>
+          </div>
+          <div class="hours-row">
+            <span style="color: var(--white); font-weight: 700;">13:00 - 16:00 / 20:00 - 00:00</span>
+          </div>
+        </div>
+        <button class="reserve-btn" id="footerReserveBtn">Reservar Mesa</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COPYRIGHT -->
+  <footer class="copyright">
+    <p>© 2026 Daiwa Luxury Asian Buffet. Crafted for Las Palmas.</p>
+  </footer>
+
+  <!-- PERSISTENT FLOATING LOYALTY CLUB BUTTON -->
+  <button class="loyalty-floating" id="floatingLoyaltyBtn">
+    <span class="loyalty-pulse">
+      <span class="loyalty-pulse-ring"></span>
+      <span class="loyalty-pulse-core"></span>
+    </span>
+    <span id="loyaltyFloatingText">🎁 Club Fidelización (15% Dto)</span>
+  </button>
+
+
+  <!-- ================= MODALS SYSTEM ================= -->
+
+  <!-- MODAL: PRODUCT DETAIL -->
+  <div class="modal-overlay" id="productDetailModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" data-close="productDetailModal"><i data-lucide="x"></i></button>
+      <div class="detail-img-wrap">
+        <img class="detail-img" id="detailModalImg" src="" alt="">
+      </div>
+      <div class="detail-tags" id="detailModalTags">
+        <!-- Populated via JS -->
+      </div>
+      <h3 class="modal-title" id="detailModalTitle">TEMPURA RAMEN</h3>
+      <p class="detail-desc" id="detailModalDesc">Caldo de bonito con tallarines ramen y tempura crujiente.</p>
+      
+      <!-- Nutritional Specs (Show conditional) -->
+      <div class="detail-specs" id="detailModalSpecs">
+        <div class="specs-title" id="specTitleText">Información Nutricional (por porción)</div>
+        <div class="specs-grid">
+          <div class="spec-box">
+            <span class="spec-val" id="specCal">420</span>
+            <span class="spec-lbl">Kcal</span>
+          </div>
+          <div class="spec-box">
+            <span class="spec-val" id="specProt">16g</span>
+            <span class="spec-lbl" id="lblProt">Prot</span>
+          </div>
+          <div class="spec-box">
+            <span class="spec-val" id="specCarb">58g</span>
+            <span class="spec-lbl" id="lblCarb">Carb</span>
+          </div>
+          <div class="spec-box">
+            <span class="spec-val" id="specFat">13g</span>
+            <span class="spec-lbl" id="lblFat">Grasa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Allergens Specs -->
+      <div id="detailModalAllergenSection">
+        <div class="form-label" id="allergenLabelText">Alergenos</div>
+        <div class="detail-allergens" id="detailModalAllergens">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <div class="detail-bottom">
+        <div>
+          <span class="detail-price-lbl" id="priceLabelText">Precio</span>
+          <div class="detail-price" id="detailModalPrice">5.50€</div>
+        </div>
+        <button class="detail-add-btn" id="detailModalAddBtn">
+          <i data-lucide="shopping-bag" style="width: 16px; height: 16px;"></i>
+          <span id="detailBtnAddText">Añadir al pedido</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOYALTY CLUB REGISTRATION -->
+  <div class="modal-overlay" id="loyaltyModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" data-close="loyaltyModal"><i data-lucide="x"></i></button>
+      <h3 class="modal-title" id="loyaltyModalTitle">Club Fidelización</h3>
+      <p style="color: var(--zinc-400); font-size: 0.85rem; margin-bottom: 1.5rem;" id="loyaltyModalDesc">Únete al club exclusivo Daiwa Luxury y obtén un 15% de descuento directo en tu próximo pedido, acumula puntos con cada buffet y recibe invitaciones a eventos VIP.</p>
+      
+      <form id="loyaltyForm">
+        <div class="form-group">
+          <label class="form-label" for="loyName" id="lblLoyName">Nombre completo</label>
+          <input class="form-input" type="text" id="loyName" required placeholder="Ej. Juan Pérez">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loyEmail" id="lblLoyEmail">Correo electrónico</label>
+          <input class="form-input" type="email" id="loyEmail" required placeholder="juan@ejemplo.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loyPhone" id="lblLoyPhone">Teléfono móvil</label>
+          <input class="form-input" type="tel" id="loyPhone" required placeholder="+34 600 000 000">
+        </div>
+        
+        <button class="btn-submit" type="submit" id="loySubmitBtn">Registrarme & obtener 15% Dto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SHOPPING CART -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-content wide-modal">
+      <button class="modal-close-btn" data-close="cartModal"><i data-lucide="x"></i></button>
+      <h3 class="modal-title" style="font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: 0.1em; color: var(--gold-500); text-align: center; margin-bottom: 2rem;">TU CARRITO</h3>
+      
+      <!-- Cart dual columns -->
+      <div id="cartContentArea" class="modal-dual-layout">
+        <!-- Left Column: Products list -->
+        <div class="modal-col-left">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+            <span style="font-size: 0.75rem; font-weight: 800; color: var(--zinc-400); letter-spacing: 0.1em; text-transform: uppercase;">PRODUCTOS EN EL CARRITO</span>
+            <button id="clearCartBtn" style="background: none; border: none; color: var(--zinc-400); font-size: 0.75rem; font-weight: 600; cursor: pointer; text-decoration: underline; transition: color 0.2s;" onmouseover="this.style.color='var(--gold-500)'" onmouseout="this.style.color='var(--zinc-400)'">Vaciar Carrito</button>
+          </div>
+          
+          <div class="cart-items-list" id="cartItemsList" style="max-height: 280px;">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Pickup Exclusive Warning Banner -->
+          <div style="background: rgba(201, 150, 63, 0.03); border: 1px solid var(--gold-500); border-radius: 16px; padding: 1rem; margin-top: 1.5rem;">
+            <div style="color: var(--gold-400); font-size: 0.75rem; font-weight: 900; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem;">
+              <span>⚠️ GESTIÓN EXCLUSIVA DE RECOGIDA EN LOCAL</span>
+            </div>
+            <p style="color: var(--zinc-400); font-size: 0.7rem; line-height: 1.4; margin: 0;">
+              Este carrito está preparado únicamente para pedidos con recogida en local físico.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Checkout Form -->
+        <div class="modal-col-right">
+          <form id="cartCheckoutForm" style="display: flex; flex-direction: column; height: 100%; justify-content: space-between;">
+            <div>
+              <div class="form-group">
+                <label class="form-label" style="color: var(--zinc-400); font-size: 0.7rem; font-weight: 800;">NOMBRE Y APELLIDOS</label>
+                <input class="form-input" type="text" id="cartCustName" required placeholder="Introduce tu nombre" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 14px;">
+              </div>
+              <div class="form-group" style="margin-top: 1rem;">
+                <label class="form-label" style="color: var(--zinc-400); font-size: 0.7rem; font-weight: 800;">NÚMERO DE TELÉFONO</label>
+                <input class="form-input" type="tel" id="cartCustPhone" required placeholder="Introduce tu móvil" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 14px;">
+              </div>
+              <div class="form-group" style="margin-top: 1.25rem;">
+                <label class="form-label" style="color: var(--zinc-400); font-size: 0.7rem; font-weight: 800; margin-bottom: 0.5rem;">SELECCIONA EL LOCAL DE RECOGIDA</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                  <!-- Daiwa Rafael Cabrera Option -->
+                  <div class="pickup-loc-btn active" id="locTriana" onclick="selectPickupLoc('Rafael Cabrera')" style="border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+                    <i data-lucide="map-pin" style="width: 14px; height: 14px;"></i>
+                    <span style="font-size: 0.75rem; font-weight: 700;">Rafael Cabrera</span>
+                  </div>
+                  <!-- Daiwa Olof Palme Option -->
+                  <div class="pickup-loc-btn" id="locCanteras" onclick="selectPickupLoc('Olof Palme')" style="border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+                    <i data-lucide="map-pin" style="width: 14px; height: 14px;"></i>
+                    <span style="font-size: 0.75rem; font-weight: 700;">Olof Palme</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cart Price & Checkout Button -->
+            <div style="margin-top: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 1rem;">
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--zinc-400);">Total a Pagar:</span>
+                <span id="cartTotalPriceText" style="font-size: 1.35rem; font-weight: 900; color: var(--gold-400); font-family: 'Outfit', sans-serif;">0.00€</span>
+              </div>
+              <button class="btn-submit" type="submit" style="background: var(--gold-500); color: var(--zinc-950); font-weight: 900; letter-spacing: 0.05em; padding: 16px; border-radius: 9999px; font-size: 0.85rem; width: 100%; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 15px rgba(201,150,63,0.25);">
+                CONFIRMAR PEDIDO DE RECOGIDA
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="cartEmptyState" class="cart-empty-state" style="display: none; padding: 4rem 1rem;">
+        <div class="cart-empty-icon"><i data-lucide="shopping-bag" style="width: 48px; height: 48px; stroke-width: 1.5; color: var(--zinc-700);"></i></div>
+        <p id="lblEmptyCartText" style="color: var(--zinc-500); font-size: 0.9rem; margin-top: 1rem;">Aún no has añadido platos a tu pedido</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESERVATIONS (RESERVAS SIMULADAS CON IFRAME) -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-content" style="max-width: 550px; padding: 2rem 1.5rem;">
+      <button class="modal-close-btn" data-close="bookingModal"><i data-lucide="x"></i></button>
+      <h3 class="modal-title" style="font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: 0.1em; color: var(--gold-500); text-align: center; margin-bottom: 1.5rem;">RESERVAS</h3>
+      
+      <!-- Restaurant Selector -->
+      <div style="margin-bottom: 1.5rem;">
+        <label class="form-label" style="color: var(--zinc-400); font-size: 0.7rem; font-weight: 800; margin-bottom: 0.4rem; display: block; text-align: center;">SELECCIONAR RESTAURANTE</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <!-- Option 1 -->
+          <div class="booking-loc-card active" id="bookLocTriana" onclick="selectBookingLoc('Rafael Cabrera')" style="border-radius: 12px; padding: 10px; cursor: pointer; text-align: center;">
+            <div style="font-size: 0.75rem; font-weight: 800; color: var(--white);">RAFAEL CABRERA</div>
+            <div style="font-size: 0.6rem; color: var(--gold-400); margin-top: 1px;">Av. Rafael Cabrera, 6</div>
+          </div>
+          <!-- Option 2 -->
+          <div class="booking-loc-card" id="bookLocCantera" onclick="selectBookingLoc('Olof Palme')" style="border-radius: 12px; padding: 10px; cursor: pointer; text-align: center;">
+            <div style="font-size: 0.75rem; font-weight: 800; color: var(--zinc-400);">OLOF PALME</div>
+            <div style="font-size: 0.6rem; color: var(--zinc-500); margin-top: 1px;">Calle Olof Palme, 22</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Simulated Iframe Demo -->
+      <div style="width: 100%; height: 520px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(201, 150, 63, 0.25); background: #161619;">
+        <iframe 
+          id="bookingDemoIframe"
+          src="booking_widget_demo.html?local=Rafael+Cabrera" 
+          width="100%" 
+          height="100%" 
+          frameborder="0" 
+          style="background: transparent;">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // AUTOMATIONS LINK (Zapier, Make, etc.)
+    const ZAPIER_WEBHOOK_URL = ""; 
+
+    // DATA BASE: MENUS AND DISHES (All 17 categories matching original React menu)
+    const datosMenus = {
+      sopas: {
+        id: "sopas",
+        titulo: { es: "Sopas", en: "Soups", fr: "Soupes" },
+        descripcion: { es: "Cálidas y reconfortantes sopas tradicionales.", en: "Warm and comforting traditional soups.", fr: "Soupes traditionnelles." },
+        icono: "🍜",
+        platos: [
+          { id: "12", nombre: "12. TEMPURA RAMEN", descripcion: "Caldo de bonito con tallarines ramen y tempura.", etiquetas: ["Caliente", "Ramen"], precio: 5.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "pescado", "soja"], nutritionalInfo: { calorias: 420, proteinas: "16g", carbohidratos: "58g", grasas: "13g" } },
+          { id: "15", nombre: "15. MISO SHIRU", descripcion: "Sopa de miso con queso tofu.", etiquetas: ["Tradicional", "Veggie"], precio: 3.75, imagen: "https://images.unsplash.com/photo-1607301408220-e1d440aee7b1?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja"], nutritionalInfo: { calorias: 85, proteinas: "5g", carbohidratos: "7g", grasas: "3g" } }
+        ]
+      },
+      entrantes: {
+        id: "entrantes",
+        titulo: { es: "Entradas", en: "Starters", fr: "Entrées" },
+        descripcion: { es: "Deliciosos entrantes asiáticos.", en: "Delicious Asian starters.", fr: "Entrées asiatiques." },
+        icono: "🥟",
+        platos: [
+          { id: "1", nombre: "1. EDAMAME", descripcion: "Judías al vapor sazonadas con sal marina.", etiquetas: ["Veggie"], precio: 5.00, imagen: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja"] },
+          { id: "2", nombre: "2. GOMA WAKAME", descripcion: "Algas marinas sazonadas con sésamo.", etiquetas: ["Veggie", "Fresco"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["sesamo"] },
+          { id: "4", nombre: "4. WAKAME NO SUNOMONO", descripcion: "Alga marina crujiente, pepino y vinagreta.", etiquetas: ["Veggie", "Fresco"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=600&h=400&q=80" },
+          { id: "9", nombre: "9. EBI ROLL", descripcion: "Rollitos crujientes rellenos de langostino.", etiquetas: ["Marisco"], precio: 5.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "trigo"] },
+          { id: "10", nombre: "10. HAGAO", descripcion: "Empanadilla fina de gambas al vapor.", etiquetas: ["Marisco"], precio: 5.00, imagen: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "trigo"] },
+          { id: "11", nombre: "11. SYU MAI", descripcion: "Saquitos tradicionales de cerdo al vapor.", etiquetas: ["Carne"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "soja"] },
+          { id: "22", text: "22. ROLLITO PRIMAVERA", nombre: "22. ROLLITO PRIMAVERA", descripcion: "Rollito frito relleno de verduras variadas.", etiquetas: ["Veggie"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo"] },
+          { id: "28", nombre: "28. LANGOSTINO FRITO", descripcion: "Langostinos frescos rebozados y crujientes.", etiquetas: ["Marisco"], precio: 4.00, imagen: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "trigo"] },
+          { id: "33", nombre: "33. PAN DE GAMBA", descripcion: "Pan de gamba crujiente tradicional.", etiquetas: ["Crujiente"], precio: 2.50, imagen: "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco"] },
+          { id: "34", nombre: "34. CRACKERS DE YUCA", descripcion: "Galletas crujientes y picantes a base de yuca.", etiquetas: ["Crujiente"], precio: 2.50, imagen: "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=600&h=400&q=80" },
+          { id: "35", nombre: "35. PAN CHINO", descripcion: "Pan frito tradicional y esponjoso.", etiquetas: ["Crujiente"], precio: 1.50, imagen: "https://images.unsplash.com/photo-1626804475315-055412f87748?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "lacteos"] }
+        ]
+      },
+      especiales: {
+        id: "especiales",
+        titulo: { es: "Especiales", en: "Specials", fr: "Spéciaux" },
+        descripcion: { es: "Nuestros platos más especiales.", en: "Our premium signature dishes.", fr: "Nos plats signatures." },
+        icono: "⭐",
+        platos: [
+          { id: "115", nombre: "115. FUNA MORI", descripcion: "Barco especial Daiwa surtido de sushi variado premium.", etiquetas: ["Premium"], precio: 21.95, imagen: "images/daiwa_funa_mori_1779635274901.png", alergenos: ["pescado", "marisco", "soja"] }
+        ]
+      },
+      sashimi: {
+        id: "sashimi",
+        titulo: { es: "Sashimi", en: "Sashimi", fr: "Sashimi" },
+        descripcion: { es: "La mejor selección de sashimi fresco.", en: "Premium selection of raw fish.", fr: "Meilleure sélection de poisson cru." },
+        icono: "🐟",
+        platos: [
+          { id: "100", nombre: "100. SASHIMI DE ATÚN", descripcion: "Cortes finos de atún rojo fresco de primera calidad.", etiquetas: ["Pescado"], precio: 8.00, imagen: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "101", nombre: "101. SASHIMI DE SALMÓN", descripcion: "Cortes de salmón noruego fresco premium.", etiquetas: ["Pescado"], precio: 8.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] }
+        ]
+      },
+      niguiri: {
+        id: "niguiri",
+        titulo: { es: "Niguiri y Gunkan", en: "Nigiri & Gunkan", fr: "Nigiri & Gunkan" },
+        descripcion: { es: "Arroz y pescado fresco moldeado a mano.", en: "Classic formed sushi bases.", fr: "Bases de riz façonnées à la main." },
+        icono: "🍣",
+        platos: [
+          { id: "103", nombre: "103. NIGUIRI DE ATÚN", descripcion: "Bola de arroz con lámina de atún rojo.", etiquetas: ["Arroz"], precio: 4.00, imagen: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "104", nombre: "104. NIGUIRI DE SALMÓN", descripcion: "Bola de arroz con lámina de salmón noruego.", etiquetas: ["Arroz"], precio: 4.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "105", nombre: "105. NIGUIRI DE ANGUILA", descripcion: "Anguila glaseada sobre arroz de sushi.", etiquetas: ["Arroz"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "107", nombre: "107. GUNKAN SPICY SAKE", descripcion: "Salmón picante con philadelphia y salsa de mango.", etiquetas: ["Spicy"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "soja"] },
+          { id: "120", nombre: "120. SAKE GOURMET", descripcion: "Salmón premium con philadelphia y salsa de mango.", etiquetas: ["Gourmet"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "121", nombre: "121. MAGURO GOURMET", descripcion: "Atún gourmet con cebolla caramelizada y salsa de mayo.", etiquetas: ["Gourmet"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "122", nombre: "122. NIGUIRI ABURI DE ATÚN", descripcion: "Atún flameado con trufa, cebolla y teriyaki.", etiquetas: ["Flambeado"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "123", nombre: "123. NIGUIRI ABURI DE SALMÓN", descripcion: "Salmón flambeado con teriyaki, mostaza y miel.", etiquetas: ["Flambeado"], precio: 4.50, imagen: "images/aburi_salmon_niguiri_1779635295588.png", alergenos: ["pescado", "soja"] },
+          { id: "124", nombre: "124. NIGUIRI DE ATÚN SPICY", descripcion: "Atún picante al estilo del chef sobre arroz.", etiquetas: ["Spicy"], precio: 4.00, imagen: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "125", nombre: "125. NIGUIRI DE SALMÓN TRUFADO", descripcion: "Salmón, trufa, cebolla y salsa teriyaki.", etiquetas: ["Trufa"], precio: 4.50, imagen: "images/aburi_salmon_niguiri_1779635295588.png", alergenos: ["pescado"] },
+          { id: "129", nombre: "129. NIGUIRI DE SALMÓN SPICY", descripcion: "Salmón con salsa picante especial sobre arroz.", etiquetas: ["Spicy"], precio: 4.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "132", nombre: "132. MIXT NIGUIRI ORO", descripcion: "Surtido variado de salmón, gambón y atún.", etiquetas: ["Lujo"], precio: 12.00, imagen: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "marisco"] }
+        ]
+      },
+      carpaccioTartar: {
+        id: "carpaccioTartar",
+        titulo: { es: "Carpaccio y Tartar", en: "Carpaccio & Tartar", fr: "Carpaccio & Tartar" },
+        descripcion: { es: "Elegantes preparaciones de pescado fresco.", en: "Fresh fish carpaccio and tartar.", fr: "Carpaccio et tartares." },
+        icono: "🥩",
+        platos: [
+          { id: "109", nombre: "109. CARPACCIO DE SALMÓN", descripcion: "Salmón, trufa, mango y salsa de mango.", etiquetas: ["Fresco"], precio: 8.50, imagen: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "110", nombre: "110. CARPACCIO DE ATÚN", descripcion: "Atún, almendras y salsa de mango.", etiquetas: ["Fresco"], precio: 9.00, imagen: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "almendras"] },
+          { id: "111", nombre: "111. CARPACCIO TUNA", descripcion: "Atún, wakame, sésamo y salsa de mango.", etiquetas: ["Fresco"], precio: 9.00, imagen: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "sesamo"] },
+          { id: "119", nombre: "119. SAKE MAYO", descripcion: "Salmón flambeado y salsa especial de la casa.", etiquetas: ["Flambeado"], precio: 8.50, imagen: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "136", nombre: "136. TARTAR DAIWA", descripcion: "Tartar de salmón fresco con salsa especial Daiwa.", etiquetas: ["Premium"], precio: 10.50, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] }
+        ]
+      },
+      temaki: {
+        id: "temaki",
+        titulo: { es: "Temaki", en: "Temaki", fr: "Temaki" },
+        descripcion: { es: "Conos de alga nori rellenos.", en: "Nori cones stuffed with fresh fish.", fr: "Cônes d'algues nori." },
+        icono: "🍦",
+        platos: [
+          { id: "112", nombre: "112. TEMAKI DE SALMÓN", descripcion: "Salmón, aguacate, arroz y salsa spicy.", etiquetas: ["Clásico"], precio: 5.50, imagen: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "113", nombre: "113. TEMAKI DE ATÚN", descripcion: "Atún, aguacate, tobiko y arroz de sushi.", etiquetas: ["Clásico"], precio: 6.00, imagen: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "114", nombre: "114. TEMAKI DE LANGOSTINO", descripcion: "Langostino, aguacate, tobiko y arroz.", etiquetas: ["Marisco"], precio: 5.50, imagen: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco"] },
+          { id: "118", nombre: "118. TEMAKI TEMPURA", descripcion: "Langostino, aguacate, philadelphia, cebolla frita y teriyaki.", etiquetas: ["Crujiente"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "trigo", "lacteos"] }
+        ]
+      },
+      tempuraMaki: {
+        id: "tempuraMaki",
+        titulo: { es: "Maki Empanado", en: "Fried Maki", fr: "Maki Frit" },
+        descripcion: { es: "Makis crujientes y templados empanados.", en: "Crunchy fried maki rolls.", fr: "Rouleaux maki croustillants." },
+        icono: "🔥",
+        platos: [
+          { id: "200", nombre: "200. IMPERIAL", descripcion: "Maki empanado con pollo y mango crujiente.", etiquetas: ["Crujiente"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo"] },
+          { id: "201", nombre: "201. HOT DOG", descripcion: "Langostino, cangrejo y philadelphia empanado.", etiquetas: ["Crujiente"], precio: 7.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "trigo", "lacteos"] },
+          { id: "203", nombre: "203. CALIFORNIA FRITO", descripcion: "Maki empanado con pollo, mango y philadelphia.", etiquetas: ["Crujiente"], precio: 7.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "lacteos"] },
+          { id: "240", text: "240. TEMPURA ARÁNDANO", nombre: "240. TEMPURA ARÁNDANO", descripcion: "Salmón crujiente con salsa philadelphia y arándano.", etiquetas: ["Crujiente"], precio: 7.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "trigo", "lacteos"] },
+          { id: "241", nombre: "241. TEMPURA ALVOCAT", descripcion: "Salmón con salsa teriyaki picante y aguacate.", etiquetas: ["Crujiente"], precio: 7.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "trigo"] },
+          { id: "242", nombre: "242. TEMPURA MANGO", descripcion: "Salmón con salsa de mango y queso philadelphia.", etiquetas: ["Crujiente"], precio: 7.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "trigo", "lacteos"] }
+        ]
+      },
+      uramaki: {
+        id: "uramaki",
+        titulo: { es: "Uramaki", en: "Uramaki", fr: "Uramaki" },
+        descripcion: { es: "Rolls invertidos de 8 unidades.", en: "Inverted 8-piece sushi rolls.", fr: "Rouleaux inversés." },
+        icono: "🍱",
+        platos: [
+          { id: "204", nombre: "204. PHILADELPHIA", descripcion: "Salmón, aguacate, philadelphia y mango.", etiquetas: ["Clásico"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "lacteos"] },
+          { id: "205", nombre: "205. TOKIO", descripcion: "Mango, topping de salmón, philadelphia y salsa de maracuyá.", etiquetas: ["Frutal"], precio: 8.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "lacteos"] },
+          { id: "207", nombre: "207. GOLDEN FOIE", descripcion: "Aguacate, foie grass premium y láminas de oro puro.", etiquetas: ["Lujo"], precio: 12.50, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80" },
+          { id: "209", nombre: "209. NAGOYA", descripcion: "Pollo crujiente, almendras y salsa de maracuyá.", etiquetas: ["Pollo"], precio: 8.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "almendras"] },
+          { id: "210", nombre: "210. DINOSAURIO", descripcion: "Pollo, patata crujiente fina y salsa de mostaza dulce.", etiquetas: ["Especial"], precio: 8.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo"] },
+          { id: "213", nombre: "213. FANTASIA", descripcion: "Langostino empanado, aguacate, alga de soja, philadelphia y salsa.", etiquetas: ["Recomendado"], precio: 8.50, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "soja", "lacteos"] },
+          { id: "224", nombre: "224. DRAGÓN", descripcion: "Langostino empanado, salmón flambeado, teriyaki y mostaza.", etiquetas: ["Flambeado"], precio: 9.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "pescado", "trigo"] },
+          { id: "227", nombre: "227. SALAMANDRA", descripcion: "Langostino empanado, aguacate, surimi y salsa de la casa.", etiquetas: ["Especial"], precio: 8.50, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "trigo"] },
+          { id: "228", nombre: "228. FIRE SALMÓN", descripcion: "Aguacate, salmón flambeado y salsa picante spicy.", etiquetas: ["Spicy"], precio: 8.50, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "230", nombre: "230. OKAYAMA", descripcion: "Mango, topping de atún, algas wakame y teriyaki.", etiquetas: ["Fresco"], precio: 9.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "233", nombre: "233. FRUTTI ROLL", descripcion: "Salmón, aguacate y topping de mango dulce.", etiquetas: ["Frutal"], precio: 8.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "234", nombre: "234. EBI AVOCADO ROLL", descripcion: "Gamba rebozada, philadelphia, aguacate y teriyaki.", etiquetas: ["Marisco"], precio: 8.50, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "trigo", "lacteos"] },
+          { id: "235", nombre: "235. MAGURO DE TRUFA", descripcion: "Gamba, atún, trufa y queso crema philadelphia.", etiquetas: ["Trufa"], precio: 9.50, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "marisco", "lacteos"] },
+          { id: "236", nombre: "236. SALMÓN CRUNCHY", descripcion: "Salmón crocante, aguacate, teriyaki, maracuyá y cebolla frita.", etiquetas: ["Crujiente"], precio: 8.50, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "trigo"] },
+          { id: "237", nombre: "237. ROLLO DE FESTUCS", descripcion: "Salmón crocante, aguacate, pistachos y salsa de maracuyá.", etiquetas: ["Pistacho"], precio: 9.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "pistachos"] },
+          { id: "239", nombre: "239. ROLLO DE FOIE", descripcion: "Foie grass, salsa de aguacate y arándanos dulces.", etiquetas: ["Lujo"], precio: 10.00, imagen: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=400&q=80" }
+        ]
+      },
+      foso: {
+        id: "foso",
+        titulo: { es: "Foso", en: "Foso", fr: "Foso" },
+        descripcion: { es: "Rolls de foso especiales.", en: "Special foso rolls.", fr: "Rouleaux foso." },
+        icono: "🍱",
+        platos: [
+          { id: "244", nombre: "244. FOSO SAKE", descripcion: "Salmón fresco y philadelphia cremoso.", etiquetas: ["Clásico"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "lacteos"] },
+          { id: "245", nombre: "245. G MAGURO FOSO", descripcion: "Atún fresco, philadelphia y crujiente de almendra.", etiquetas: ["Especial"], precio: 7.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado", "lacteos", "almendras"] },
+          { id: "246", nombre: "246. FOSO TROPICAL", descripcion: "Aguacate fresco, philadelphia y salsa de mango.", etiquetas: ["Frutal"], precio: 6.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["lacteos"] },
+          { id: "247", nombre: "247. FOSO DE SALMÓN", descripcion: "Foso relleno completamente de salmón picado fino.", etiquetas: ["Pescado"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "248", nombre: "248. FOSO DE ATÚN", descripcion: "Foso relleno completamente de atún rojo picado.", etiquetas: ["Pescado"], precio: 7.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["pescado"] },
+          { id: "249", nombre: "249. FOSO DE AGUACATE", descripcion: "Foso relleno completamente de aguacate machacado.", etiquetas: ["Veggie"], precio: 6.00, imagen: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&h=400&q=80" }
+        ]
+      },
+      bao: {
+        id: "bao",
+        titulo: { es: "Bao", en: "Bao", fr: "Bao" },
+        descripcion: { es: "Pan al vapor asiático.", en: "Steamed fluffy buns.", fr: "Pains cuits à la vapeur." },
+        icono: "🍔",
+        platos: [
+          { id: "24", nombre: "24. BAO CHICKEN", descripcion: "Pan al vapor oriental con pollo crujiente empanado.", etiquetas: ["Pollo"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1626804475315-055412f87748?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo"] },
+          { id: "25", nombre: "25. EBI BAO KATSU", descripcion: "Pan al vapor oriental con gamba crujiente empanada.", etiquetas: ["Marisco"], precio: 5.00, imagen: "https://images.unsplash.com/photo-1626804475315-055412f87748?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["marisco", "trigo"] }
+        ]
+      },
+      polloCostillas: {
+        id: "polloCostillas",
+        titulo: { es: "Pollo y Costillas", en: "Chicken & Ribs", fr: "Poulet & Côtes" },
+        descripcion: { es: "Deliciosas recetas de carne salteada y asada.", en: "Meat recipes, ribs and chicken.", fr: "Plats de viande." },
+        icono: "🍗",
+        platos: [
+          { id: "40", nombre: "40. TORI KATSU", descripcion: "Palitos de pechuga de pollo empanado crujientes.", etiquetas: ["Pollo"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo"] },
+          { id: "44", nombre: "44. TORI NO KARAAGE", descripcion: "Pollo frito jugoso al estilo tradicional japonés.", etiquetas: ["Pollo"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "soja"] },
+          { id: "66", nombre: "66. POLLO NAN BAN", descripcion: "Arroz con pollo, lechuga y salsa de la casa.", etiquetas: ["Completo"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "soja"] },
+          { id: "69", nombre: "69. COSTILLAS AGRIDULCES", descripcion: "Costillas tiernas en salsa agridulce Daiwa.", etiquetas: ["Carne"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80" },
+          { id: "86", nombre: "86. POLLO DE LA CASA", descripcion: "Pollo salteado con verduras de temporada y sésamo.", etiquetas: ["Pollo"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja", "sesamo"] },
+          { id: "87", nombre: "87. POLLO CON ALMENDRAS", descripcion: "Pollo salteado al wok con verduras y almendras.", etiquetas: ["Pollo"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja", "almendras"] },
+          { id: "88", nombre: "88. POLLO ESTOFADO", descripcion: "Tiras de pollo estofado salteado con verduras.", etiquetas: ["Pollo"], font: "Inter", precio: 6.50, imagen: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80" },
+          { id: "94", nombre: "94. COSTILLAS ESTILO JAPONÉS", descripcion: "Costillas asadas a fuego lento con salsa japonesa.", etiquetas: ["Carne"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80" }
+        ]
+      },
+      tempuras: {
+        id: "tempuras",
+        titulo: { es: "Tempuras", en: "Tempura", fr: "Tempura" },
+        descripcion: { es: "Crujientes rebozados tradicionales japoneses.", en: "Crispy fried tempura batters.", fr: "Rebozados crujientes." },
+        icono: "🍤",
+        platos: [
+          { id: "41", nombre: "41. TEMPURA MIX", descripcion: "Verduras de temporada y langostinos crujientes.", etiquetas: ["Crujiente"], precio: 8.50, imagen: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "marisco"] },
+          { id: "45", nombre: "45. TEMPURA DE VERDURAS", descripcion: "Surtido de verduras de la huerta tempurizadas.", etiquetas: ["Veggie"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo"] }
+        ]
+      },
+      arroz: {
+        id: "arroz",
+        titulo: { es: "Arroz", en: "Rice", fr: "Riz" },
+        descripcion: { es: "Platos tradicionales de arroz frito y blanco.", en: "Fried and steamed rice selections.", fr: "Plats de riz." },
+        icono: "🍚",
+        platos: [
+          { id: "43", nombre: "43. ARROZ CON HUEVO", descripcion: "Arroz frito saltado en wok con huevo y cebollino.", etiquetas: ["Clásico"], precio: 3.50, imagen: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["huevo"] },
+          { id: "46", nombre: "46. CHA HAN", descripcion: "Arroz frito oriental estilo tres delicias.", etiquetas: ["Clásico"], precio: 4.50, imagen: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["huevo", "soja"] },
+          { id: "49", nombre: "49. GOJAN", descripcion: "Bol de arroz blanco al vapor tradicional japonés.", etiquetas: ["Sencillo"], precio: 2.50, imagen: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&h=400&q=80" }
+        ]
+      },
+      Gyus: {
+        id: "Gyus",
+        titulo: { es: "Ternera (Gyu)", en: "Beef Dishes", fr: "Plats de Boeuf" },
+        descripcion: { es: "Platos de ternera sazonada de primera.", en: "Premium beef recipes.", fr: "Recettes de boeuf." },
+        icono: "🥩",
+        platos: [
+          { id: "60", nombre: "60. GYU TEPPANYAKI", descripcion: "Dados de ternera premium salteados a la plancha teppan.", etiquetas: ["Carne"], precio: 9.50, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja"] },
+          { id: "62", nombre: "62. GYU TATAKI", descripcion: "Láminas finas de ternera sellada con salsa tempura.", etiquetas: ["Carne"], precio: 9.50, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja"] },
+          { id: "81", nombre: "81. GYU TATAKI FOIE", descripcion: "Ternera tierna asada con topping de foie flambeado.", etiquetas: ["Lujo"], precio: 12.50, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80" }
+        ]
+      },
+      especialesVegetales: {
+        id: "especialesVegetales",
+        titulo: { es: "Especiales y Vegetales", en: "Vegetable Specials", fr: "Légumes Spéciaux" },
+        descripcion: { es: "Vegetales frescos salteados al wok y pato Pekín.", en: "Wok vegetables and Peking duck.", fr: "Légumes et canard." },
+        icono: "🥦",
+        platos: [
+          { id: "61", nombre: "61. PATO PEKIN", descripcion: "Tiras crujientes de pato asado, crepes finas y salsa.", etiquetas: ["Especial"], precio: 12.50, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "soja"] },
+          { id: "63", nombre: "63. WOK DE TERNERA", descripcion: "Tiras de ternera salteadas con verduras al wok.", etiquetas: ["Carne"], precio: 9.50, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja"] },
+          { id: "65", nombre: "65. WOK DE VERDURAS", descripcion: "Surtido de verduras de temporada salteadas al wok.", etiquetas: ["Veggie"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&h=400&q=80" }
+        ]
+      },
+      fideos: {
+        id: "fideos",
+        titulo: { es: "Fideos", en: "Noodles", fr: "Nouilles" },
+        descripcion: { es: "Variedad de udon, yakisoba y harusame.", en: "Traditional Asian fried noodles.", fr: "Nouilles sautées." },
+        icono: "🍜",
+        platos: [
+          { id: "67", nombre: "67. UDON DE VERDURAS", descripcion: "Fideos gruesos udon salteados con verduras.", etiquetas: ["Veggie"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo"] },
+          { id: "68", nombre: "68. UDON DE LANGOSTINO", descripcion: "Fideos gruesos udon salteados con langostinos.", etiquetas: ["Marisco"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "marisco"] },
+          { id: "70", nombre: "70. UDON CON POLLO", descripcion: "Fideos gruesos udon salteados con pollo y verdura.", etiquetas: ["Carne"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "soja"] },
+          { id: "82", nombre: "82. YAKISOBA", descripcion: "Fideos yakisoba salteados con vegetales frescos.", etiquetas: ["Clásico"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "soja"] },
+          { id: "84", nombre: "84. EBI YAKISOBA", descripcion: "Fideos yakisoba fritos con langostinos al wok.", etiquetas: ["Marisco"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "marisco", "soja"] },
+          { id: "85", nombre: "85. TORI YAKISOBA", descripcion: "Fideos yakisoba salteados con pollo y salsa yakisoba.", etiquetas: ["Pollo"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["trigo", "soja"] },
+          { id: "91", nombre: "91. HARUSAME TERNERA", descripcion: "Fideos de patata muy finos con ternera y verduras.", etiquetas: ["Especial"], precio: 7.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja"] },
+          { id: "92", nombre: "92. HARUSAME POLLO", descripcion: "Fideos de patata muy finos con pollo y verduras.", etiquetas: ["Pollo"], precio: 6.50, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80", alergenos: ["soja"] },
+          { id: "93", nombre: "93. HARUSAME VERDURAS", descripcion: "Fideos de patata muy finos con verduras salteadas.", etiquetas: ["Veggie"], precio: 6.00, imagen: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=400&q=80" }
+        ]
+      }
+    };
+
+    // TRANSLATIONS
+    const translations = {
+      es: {
+        explore: "Explora",
+        deliveryTag: "DELIVERY A DOMICILIO",
+        deliveryTitle: "Pedir Online Ahora",
+        deliveryDesc: "Sabor Daiwa directo a tu mesa",
+        footerAbout: "Concepto asiático innovador en Las Palmas de Gran Canaria. Sabores auténticos japoneses en un buffet premium y lujoso diseñado para los paladares más exigentes.",
+        footerLocation: "Ubicación",
+        footerHours: "Horarios",
+        footerHoursWeek: "Lunes a Domingo:",
+        footerHoursWeekend: "Vie - Dom:",
+        footerReserve: "Reservar Mesa",
+        loyaltyText: "🎁 Club Fidelización (15% Dto)",
+        loyModalTitle: "Club Fidelización",
+        loyModalDesc: "Únete al club exclusivo Daiwa Luxury y obtén un 15% de descuento directo en tu próximo pedido, acumula puntos con cada buffet y recibe invitaciones a eventos VIP.",
+        lblLoyName: "Nombre completo",
+        lblLoyEmail: "Correo electrónico",
+        lblLoyPhone: "Teléfono móvil",
+        btnLoySubmit: "Registrarme & obtener 15% Dto",
+        cartTitle: "TU CARRITO",
+        cartQty: "Cantidad platos",
+        cartTotal: "Total aproximado",
+        btnCheckout: "Completar Pedido / Reserva",
+        lblEmptyCart: "Aún no has añadido platos a tu pedido",
+        detailTitleText: "Información Nutricional (por porción)",
+        detailAllergen: "Alergenos",
+        detailPrice: "Precio",
+        detailBtnAdd: "Añadir al pedido"
+      },
+      en: {
+        explore: "Explore",
+        deliveryTag: "HOME DELIVERY",
+        deliveryTitle: "Order Online Now",
+        deliveryDesc: "Daiwa taste delivered to your table",
+        footerAbout: "Innovative Asian buffet concept in Las Palmas. Authentic Japanese flavors in a premium, luxurious setting designed for demanding palates.",
+        footerLocation: "Location",
+        footerHours: "Opening Hours",
+        footerHoursWeek: "Monday to Sunday:",
+        footerHoursWeekend: "Fri - Sun:",
+        footerReserve: "Book a Table",
+        loyaltyText: "🎁 Loyalty Club (15% Off)",
+        loyModalTitle: "Loyalty Club",
+        loyModalDesc: "Join the exclusive Daiwa Luxury club and get a 15% discount on your next order, earn points with each buffet visit, and receive VIP event invites.",
+        lblLoyName: "Full Name",
+        lblLoyEmail: "Email Address",
+        lblLoyPhone: "Mobile Phone",
+        btnLoySubmit: "Join & Get 15% Off",
+        cartTitle: "YOUR CART",
+        cartQty: "Dishes count",
+        cartTotal: "Estimated total",
+        btnCheckout: "Complete Pickup Order",
+        lblEmptyCart: "You haven't added any dishes to your order yet",
+        detailTitleText: "Nutritional Information (per serving)",
+        detailAllergen: "Allergens",
+        detailPrice: "Price",
+        detailBtnAdd: "Add to order"
+      },
+      fr: {
+        explore: "Explorer",
+        deliveryTag: "LIVRAISON À DOMICILE",
+        deliveryTitle: "Commander en ligne",
+        deliveryDesc: "Le goût Daiwa direct à votre table",
+        footerAbout: "Concept de buffet asiatique innovant à Las Palmas. Saveurs japonaises authentiques dans un cadre premium et luxueux conçu pour les palais exigeants.",
+        footerLocation: "Adresse",
+        footerHours: "Horaires",
+        footerHoursWeek: "Lundi au Dimanche :",
+        footerHoursWeekend: "Ven - Dim :",
+        footerReserve: "Réserver une Table",
+        loyaltyText: "🎁 Club Fidélité (15% Off)",
+        loyModalTitle: "Club de Fidélité",
+        loyModalDesc: "Rejoignez le club exclusif Daiwa Luxury et obtenez 15% de réduction directe sur votre commande, gagnez des points à chaque buffet et recevez des invitations VIP.",
+        lblLoyName: "Nom Complet",
+        lblLoyEmail: "Adresse E-mail",
+        lblLoyPhone: "Numéro de Mobile",
+        btnLoySubmit: "S'inscrire & Obtenir 15% Off",
+        cartTitle: "VOTRE PANIER",
+        cartQty: "Nombre de plats",
+        cartTotal: "Total estimé",
+        btnCheckout: "Finaliser le retrait",
+        lblEmptyCart: "Vous n'avez pas encore ajouté de plats à votre commande",
+        detailTitleText: "Informations nutritionnelles (par portion)",
+        detailAllergen: "Allergènes",
+        detailPrice: "Prix",
+        detailBtnAdd: "Ajouter à la commande"
+      }
+    };
+
+    // STATE MANAGEMENT
+    let currentLanguage = localStorage.getItem('lang') || 'es';
+    let activeCategoryId = "sopas";
+    let cart = JSON.parse(localStorage.getItem('cartList')) || [];
+    let selectedDish = null;
+    let selectedPickupLocation = "Rafael Cabrera";
+    let selectedBookingLocation = "Rafael Cabrera";
+
+    // CORE SELECTORS
+    const categoryNavScroll = document.getElementById("categoryNavScroll");
+    const dishGrid = document.getElementById("dishGrid");
+    const cartHeaderBtn = document.getElementById("cartHeaderBtn");
+    const cartCountBadge = document.getElementById("cartCountBadge");
+    const floatingLoyaltyBtn = document.getElementById("floatingLoyaltyBtn");
+
+    // Modal elements
+    const productDetailModal = document.getElementById("productDetailModal");
+    const loyaltyModal = document.getElementById("loyaltyModal");
+    const cartModal = document.getElementById("cartModal");
+    const bookingModal = document.getElementById("bookingModal");
+
+    // INIT
+    window.addEventListener("DOMContentLoaded", () => {
+      setLanguage(currentLanguage);
+      renderCategories();
+      renderDishes();
+      updateCartUI();
+      lucide.createIcons();
+      setupEventListeners();
+    });
+
+    // RENDER FUNCTIONS
+    function renderCategories() {
+      categoryNavScroll.innerHTML = "";
+      Object.values(datosMenus).forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `category-btn ${cat.id === activeCategoryId ? 'active' : ''}`;
+        btn.dataset.id = cat.id;
+        
+        const titleText = cat.titulo[currentLanguage] || cat.titulo['es'];
+        btn.innerHTML = `<span>${cat.icono}</span> <span>${titleText}</span>`;
+        
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategoryId = cat.id;
+          
+          // Smooth render transition
+          dishGrid.style.opacity = 0;
+          setTimeout(() => {
+            renderCategoryHeader();
+            renderDishes();
+            dishGrid.style.opacity = 1;
+          }, 150);
+        });
+        
+        categoryNavScroll.appendChild(btn);
+      });
+    }
+
+    function renderCategoryHeader() {
+      const cat = datosMenus[activeCategoryId];
+      document.getElementById("mainCategoryTitle").textContent = cat.titulo[currentLanguage] || cat.titulo['es'];
+      document.getElementById("mainCategoryDesc").textContent = cat.descripcion[currentLanguage] || cat.descripcion['es'];
+    }
+
+    function renderDishes() {
+      dishGrid.innerHTML = "";
+      const cat = datosMenus[activeCategoryId];
+      
+      cat.platos.forEach(dish => {
+        const card = document.createElement("div");
+        card.className = "dish-card";
+        
+        // Tags rendering
+        let tagsHtml = "";
+        if (dish.etiquetas) {
+          dish.etiquetas.forEach(t => {
+            tagsHtml += `<span class="dish-tag">${t}</span>`;
+          });
+        }
+        
+        card.innerHTML = `
+          <div class="dish-img-wrap">
+            <img class="dish-img" src="${dish.imagen}" alt="${dish.nombre}" loading="lazy">
+          </div>
+          <div class="dish-content">
+            <div>
+              <div class="dish-tags">${tagsHtml}</div>
+              <h4 class="dish-name">${dish.nombre}</h4>
+              <p class="dish-desc">${dish.descripcion}</p>
+            </div>
+            <div class="dish-bottom">
+              <span class="dish-price">${dish.precio.toFixed(2)}€</span>
+              <button class="dish-add-btn" data-id="${dish.id}">
+                <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        
+        // Card click opens product details
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".dish-add-btn")) return;
+          openProductDetails(dish);
+        });
+
+        // Add button listener
+        card.querySelector(".dish-add-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          addToCart(dish);
+        });
+        
+        dishGrid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // LANGUAGE SWITCHER
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('lang', lang);
+      
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+      
+      const t = translations[lang];
+      
+      document.getElementById("exploreTag").textContent = t.explore;
+      document.getElementById("deliveryTag").textContent = t.deliveryTag;
+      document.getElementById("deliveryTitle").textContent = t.deliveryTitle;
+      document.getElementById("deliveryDesc").textContent = t.deliveryDesc;
+      
+      document.getElementById("footerAboutText").textContent = t.footerAbout;
+      document.getElementById("footerLocTitle").textContent = "NUESTROS RESTAURANTES";
+      document.getElementById("footerHoursTitle").textContent = t.footerHours;
+      document.getElementById("footerHoursWeek").textContent = t.footerHoursWeek;
+      document.getElementById("footerReserveBtn").textContent = t.footerReserve;
+      
+      // Update Booking Banner translations
+      const bookingBannerTag = document.getElementById("bookingBannerTag");
+      const bookingBannerTitle = document.getElementById("bookingBannerTitle");
+      const bookingBannerDesc = document.getElementById("bookingBannerDesc");
+      const bookingBannerBtnText = document.getElementById("bookingBannerBtnText");
+
+      if (bookingBannerTag) bookingBannerTag.textContent = lang === 'es' ? 'EXPERIENCIA EXCLUSIVA' : lang === 'en' ? 'EXCLUSIVE EXPERIENCE' : 'EXPÉRIENCE EXCLUSIVE';
+      if (bookingBannerTitle) bookingBannerTitle.textContent = t.footerReserve;
+      if (bookingBannerDesc) bookingBannerDesc.textContent = lang === 'es' ? 'Asegura tu lugar en el buffet libre asiático más lujoso de Las Palmas' : lang === 'en' ? 'Secure your spot at the most luxurious Asian buffet in Las Palmas' : 'Assurez votre place au buffet asiatique le plus luxueux de Las Palmas';
+      if (bookingBannerBtnText) bookingBannerBtnText.textContent = lang === 'es' ? 'Reservar ahora' : lang === 'en' ? 'Book now' : 'Réserver maintenant';
+      
+      document.getElementById("loyaltyFloatingText").textContent = t.loyaltyText;
+      document.getElementById("loyaltyModalTitle").textContent = t.loyaltyText;
+      document.getElementById("loyaltyModalDesc").textContent = t.loyModalDesc;
+      document.getElementById("lblLoyName").textContent = t.lblLoyName;
+      document.getElementById("lblLoyEmail").textContent = t.lblLoyEmail;
+      document.getElementById("lblLoyPhone").textContent = t.lblLoyPhone;
+      document.getElementById("loySubmitBtn").textContent = t.btnLoySubmit;
+      
+      document.getElementById("lblEmptyCartText").textContent = t.lblEmptyCart;
+      
+      document.getElementById("specTitleText").textContent = t.detailTitleText;
+      document.getElementById("allergenLabelText").textContent = t.detailAllergen;
+      document.getElementById("priceLabelText").textContent = t.detailPrice;
+      document.getElementById("detailBtnAddText").textContent = t.detailBtnAdd;
+
+      renderCategories();
+      renderCategoryHeader();
+    }
+
+    // CART LOGIC
+    function addToCart(dish) {
+      cart.push({
+        id: dish.id,
+        nombre: dish.nombre,
+        precio: dish.precio,
+        imagen: dish.imagen
+      });
+      localStorage.setItem('cartList', JSON.stringify(cart));
+      updateCartUI();
+      
+      // Mini subtle animation on cart badge
+      cartHeaderBtn.style.transform = "scale(1.2)";
+      setTimeout(() => {
+        cartHeaderBtn.style.transform = "none";
+      }, 200);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cartList', JSON.stringify(cart));
+      updateCartUI();
+      renderCartList();
+    }
+
+    function clearCart() {
+      cart = [];
+      localStorage.removeItem('cartList');
+      updateCartUI();
+      renderCartList();
+    }
+
+    // TOGGLE LOCATIONS IN MODALS
+    function selectPickupLoc(loc) {
+      selectedPickupLocation = loc;
+      const btnTriana = document.getElementById("locTriana");
+      const btnCanteras = document.getElementById("locCanteras");
+      
+      if (loc === "Rafael Cabrera") {
+        btnTriana.classList.add("active");
+        btnCanteras.classList.remove("active");
+      } else {
+        btnCanteras.classList.add("active");
+        btnTriana.classList.remove("active");
+      }
+    }
+
+    function selectBookingLoc(loc) {
+      selectedBookingLocation = loc;
+      const btnTriana = document.getElementById("bookLocTriana");
+      const btnCanteras = document.getElementById("bookLocCantera");
+      const iframe = document.getElementById("bookingDemoIframe");
+      
+      if (loc === "Rafael Cabrera") {
+        btnTriana.classList.add("active");
+        btnCanteras.classList.remove("active");
+        iframe.src = "booking_widget_demo.html?local=Rafael+Cabrera";
+      } else {
+        btnCanteras.classList.add("active");
+        btnTriana.classList.remove("active");
+        iframe.src = "booking_widget_demo.html?local=Olof+Palme";
+      }
+    }
+
+    function updateCartUI() {
+      cartCountBadge.textContent = cart.length;
+      if (cart.length === 0) {
+        cartCountBadge.style.display = "none";
+      } else {
+        cartCountBadge.style.display = "flex";
+      }
+    }
+
+    function renderCartList() {
+      const listEl = document.getElementById("cartItemsList");
+      const emptyEl = document.getElementById("cartEmptyState");
+      const contentEl = document.getElementById("cartContentArea");
+      
+      if (cart.length === 0) {
+        listEl.innerHTML = "";
+        emptyEl.style.display = "block";
+        contentEl.style.display = "none";
+        return;
+      }
+      
+      emptyEl.style.display = "none";
+      contentEl.style.display = "flex";
+      listEl.innerHTML = "";
+      
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.precio;
+        const row = document.createElement("div");
+        row.className = "cart-item-row";
+        row.innerHTML = `
+          <img class="cart-item-img" src="${item.imagen}" alt="${item.nombre}">
+          <div class="cart-item-details">
+            <div class="cart-item-title">${item.nombre}</div>
+            <div class="cart-item-price">${item.precio.toFixed(2)}€</div>
+          </div>
+          <button class="cart-item-delete" onclick="removeFromCart(${index})">
+            <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
+          </button>
+        `;
+        listEl.appendChild(row);
+      });
+      
+      document.getElementById("cartTotalPriceText").textContent = total.toFixed(2) + "€";
+      lucide.createIcons();
+    }
+
+    // MODALS TRIGGERS
+    function openProductDetails(dish) {
+      selectedDish = dish;
+      document.getElementById("detailModalImg").src = dish.imagen;
+      document.getElementById("detailModalImg").alt = dish.nombre;
+      document.getElementById("detailModalTitle").textContent = dish.nombre;
+      document.getElementById("detailModalDesc").textContent = dish.descripcion;
+      document.getElementById("detailModalPrice").textContent = dish.precio.toFixed(2) + "€";
+      
+      // Nutritional spec handling
+      const specsEl = document.getElementById("detailModalSpecs");
+      if (dish.nutritionalInfo) {
+        specsEl.style.display = "block";
+        document.getElementById("specCal").textContent = dish.nutritionalInfo.calorias;
+        document.getElementById("specProt").textContent = dish.nutritionalInfo.proteinas;
+        document.getElementById("specCarb").textContent = dish.nutritionalInfo.carbohidratos;
+        document.getElementById("specFat").textContent = dish.nutritionalInfo.grasas;
+      } else {
+        specsEl.style.display = "none";
+      }
+      
+      // Allergen tag handling
+      const allergenSect = document.getElementById("detailModalAllergenSection");
+      const allergensEl = document.getElementById("detailModalAllergens");
+      allergensEl.innerHTML = "";
+      if (dish.alergenos && dish.alergenos.length > 0) {
+        allergenSect.style.display = "block";
+        dish.alergenos.forEach(alg => {
+          const badge = document.createElement("span");
+          badge.className = "allergen-badge";
+          badge.textContent = alg;
+          allergensEl.appendChild(badge);
+        });
+      } else {
+        allergenSect.style.display = "none";
+      }
+      
+      openModal(productDetailModal);
+    }
+
+    function openModal(modal) {
+      modal.classList.add("open");
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("open");
+    }
+
+    // EVENTS
+    function setupEventListeners() {
+      // Language Selector click
+      document.getElementById("languageSelector").addEventListener("click", (e) => {
+        const btn = e.target.closest(".lang-btn");
+        if (btn) {
+          setLanguage(btn.dataset.lang);
+        }
+      });
+
+      // Cart Button in Header
+      cartHeaderBtn.addEventListener("click", () => {
+        renderCartList();
+        openModal(cartModal);
+      });
+
+      // Floating Loyalty Button
+      floatingLoyaltyBtn.addEventListener("click", () => {
+        openModal(loyaltyModal);
+      });
+
+      // Footer Reserve Button
+      document.getElementById("footerReserveBtn").addEventListener("click", () => {
+        openModal(bookingModal);
+      });
+
+      // Banner Reserve Button
+      const bannerBtn = document.getElementById("bannerReserveBtn");
+      if (bannerBtn) {
+        bannerBtn.addEventListener("click", () => {
+          openModal(bookingModal);
+        });
+      }
+
+      // Vaciar Carrito action trigger
+      document.getElementById("clearCartBtn").addEventListener("click", () => {
+        clearCart();
+      });
+
+      // Modal Close buttons
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mId = btn.dataset.close;
+          closeModal(document.getElementById(mId));
+        });
+      });
+
+      // Click outside modals to close
+      document.querySelectorAll(".modal-overlay").forEach(overlay => {
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) {
+            closeModal(overlay);
+          }
+        });
+      });
+
+      // Detail Add to Cart Button click inside modal
+      document.getElementById("detailModalAddBtn").addEventListener("click", () => {
+        if (selectedDish) {
+          addToCart(selectedDish);
+          closeModal(productDetailModal);
+        }
+      });
+
+      // SUBMITTING FORMS (With local confirmations + Zapier Webhook integrations)
+      
+      // Loyalty Signup
+      document.getElementById("loyaltyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = {
+          eventType: "loyalty_club_signup",
+          name: document.getElementById("loyName").value,
+          email: document.getElementById("loyEmail").value,
+          phone: document.getElementById("loyPhone").value,
+          language: currentLanguage,
+          timestamp: new Date().toISOString()
+        };
+
+        // Post to Webhook if supplied
+        if (ZAPIER_WEBHOOK_URL) {
+          fetch(ZAPIER_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+        }
+
+        alert(currentLanguage === 'es' 
+          ? `¡Bienvenido al Club, ${data.name}! Tu código de 15% de descuento exclusivo es: DAIWA15VIP` 
+          : currentLanguage === 'en'
+            ? `Welcome to the Club, ${data.name}! Your exclusive 15% discount code is: DAIWA15VIP`
+            : `Bienvenue au Club, ${data.name}! Votre code de réduction de 15% es : DAIWA15VIP`
+        );
+        
+        closeModal(loyaltyModal);
+        document.getElementById("loyaltyForm").reset();
+      });
+
+      // Cart Checkout (Pickup Only)
+      document.getElementById("cartCheckoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cartCustName").value.trim();
+        const phone = document.getElementById("cartCustPhone").value.trim();
+        
+        const data = {
+          eventType: "new_pickup_order",
+          customerName: name,
+          customerPhone: phone,
+          pickupLocation: selectedPickupLocation === "Rafael Cabrera" ? "Daiwa Rafael Cabrera (Av. Rafael Cabrera, 6)" : "Daiwa Olof Palme (Calle Olof Palme, 22)",
+          cartItems: cart,
+          language: currentLanguage,
+          timestamp: new Date().toISOString()
+        };
+
+        if (ZAPIER_WEBHOOK_URL) {
+          fetch(ZAPIER_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+        }
+
+        const msg = currentLanguage === 'es' 
+          ? `¡Tu pedido de ${cart.length} platos ha sido recibido y se encuentra en preparación para recoger en ${selectedPickupLocation === 'Rafael Cabrera' ? 'Daiwa Rafael Cabrera' : 'Daiwa Olof Palme'}!` 
+          : currentLanguage === 'en'
+            ? `Your order of ${cart.length} dishes has been received and is being prepared for pickup at ${selectedPickupLocation === 'Rafael Cabrera' ? 'Daiwa Rafael Cabrera' : 'Daiwa Olof Palme'}!`
+            : `Votre commande de ${cart.length} plats a été reçue et est en cours de preparación para el retrait sur place à ${selectedPickupLocation === 'Rafael Cabrera' ? 'Daiwa Rafael Cabrera' : 'Daiwa Olof Palme'} !`;
+        
+        alert(msg);
+        clearCart();
+        closeModal(cartModal);
+        document.getElementById("cartCheckoutForm").reset();
+      });
+    }
+  </script>
+</body>
+</html>
